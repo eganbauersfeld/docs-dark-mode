@@ -3,9 +3,12 @@
 Dark pages, menus and sidebars for Google Docs, with photos left in their true colours.
 
 ## Install
-1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-2. Click **Load unpacked** and choose this folder.
-3. Reload any Google Doc.
+1. Download [docs-dark-mode.zip](https://github.com/eganbauersfeld/docs-dark-mode/releases/latest/download/docs-dark-mode.zip) and unzip it somewhere permanent.
+2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `docs-dark-mode` folder.
+4. Reload any Google Doc.
+
+The button in the corner of a doc turns the page white for proofreading. Other settings are under the extension's icon.
 
 ## How it works
 - `src/page-canvas.js` changes each colour as Docs paints text and shapes onto its page canvas. Images are drawn separately and left alone.
