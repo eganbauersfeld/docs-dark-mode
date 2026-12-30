@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Mode for Google Docs",
+  "short_name": "Docs Dark",
+  "version": "0.2.0",
+  "description": "A real dark mode for Google Docs: dark pages and menus, with photos left in their true colours.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Turn dark mode on or off"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/document/*"
+      ],
+      "js": [
+        "src/color-page.js",
+        "src/page-canvas.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://docs.google.com/document/*"
+      ],
+      "js": [
+        "src/color.js",
+        "src/theme-ui.js",
+        "src/page-tools.js"
+      ],
+      "css": [
+        "src/base.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

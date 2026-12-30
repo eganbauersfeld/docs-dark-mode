@@ -1,0 +1,19 @@
+/* Dark from the first frame, before Docs' own styles arrive. */
+html[docs-dark] { background: #1a1c1e; }
+html[docs-dark] body { background-color: #1a1c1e; }
+html[docs-dark="black"], html[docs-dark="black"] body { background-color: #060708; }
+html[docs-dark] * { scrollbar-color: #5f6368 transparent; }
+
+/* The text cursor was lightened for dark paper; darken it again on white. */
+html[docs-dark-paper="white"] .kix-cursor-caret { filter: invert(1) hue-rotate(180deg); }
+
+#docs-dark-proofread {
+  position: absolute; right: 28px; bottom: 24px; z-index: 500;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid #5f6368; border-radius: 50%; background: #303134; color: #e3e3e3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4); cursor: pointer;
+}
+#docs-dark-proofread:hover { background: #44474a; }
+#docs-dark-proofread:focus-visible { outline: 2px solid #a8c7fa; outline-offset: 2px; }
+#docs-dark-proofread svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media print { #docs-dark-proofread { display: none; } }

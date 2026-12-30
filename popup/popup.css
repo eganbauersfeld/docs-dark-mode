@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #fff; --fg: #1f1f1f; --muted: #5f6368; --track: #e9eef6; --pick: #fff; --accent: #0b57d0; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1f20; --fg: #e3e3e3; --muted: #a8abae; --track: #303134; --pick: #4a4d51; --accent: #a8c7fa; } }
+* { box-sizing: border-box; }
+body { width: 272px; margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, sans-serif; }
+h1 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+fieldset { margin: 0 0 14px; padding: 0; border: 0; }
+.track { display: flex; padding: 2px; border-radius: 8px; background: var(--track); }
+legend { margin: 0 0 4px; padding: 0; color: var(--muted); }
+fieldset label { flex: 1 1 auto; cursor: pointer; }
+fieldset input { position: absolute; opacity: 0; }
+fieldset span { display: block; padding: 6px 8px; border-radius: 6px; text-align: center; white-space: nowrap; }
+input:checked + span { background: var(--pick); box-shadow: 0 1px 2px #0003; font-weight: 600; }
+input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.hint { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+kbd { font: inherit; color: var(--fg); }
